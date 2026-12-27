@@ -1,0 +1,12 @@
+{
+  "name": "knapsack-saham",
+  "version": "1.0.0",
+  "description": "Alokasi modal saham dengan 0/1 Knapsack: iteratif vs rekursif (Tugas Besar AKA)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

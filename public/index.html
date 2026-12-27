@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alokasi Saham 0/1 Knapsack: Iteratif vs Rekursif</title>
+<meta name="claude:search" content="Aplikasi tugas besar Analisis Kompleksitas Algoritma. Membandingkan algoritma 0/1 Knapsack iteratif (bottom-up) dan rekursif (memoization) untuk alokasi modal ke saham agar potensi return maksimal. Pengguna memilih algoritma, ukuran input, dan modal, lalu melihat tabel serta grafik running time. Bisa memakai CSV dari Kaggle Stock Market Dataset.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="vendor/chart.umd.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Alokasi Modal Saham dengan 0/1 Knapsack</h1>
+<p class="sub">Membandingkan algoritma iteratif (bottom-up) dan rekursif (top-down + memoization). Kompleksitas teoretis O(n·W).</p>
+
+<div class="card">
+<h2>1. Data &amp; Parameter</h2>
+<div class="grid">
+<div><label for="algo">Algoritma</label><select id="algo"><option value="it">Iteratif (bottom-up)</option><option value="rec">Rekursif (memoization)</option><option value="both">Keduanya (bandingkan)</option></select></div>
+<div><label for="n">Jumlah saham (n)</label><input id="n" type="number" min="1" max="3000" value="100"></div>
+<div><label for="W">Modal / kapasitas W (USD)</label><input id="W" type="number" min="10" max="50000" value="1500"></div>
+<div><label for="csv">Unggah CSV lain (opsional, menggantikan data server)</label><input id="csv" type="file" accept=".csv" multiple></div>
+<div><label for="lot">Saham per lot</label><input id="lot" type="number" min="1" max="1000" value="10"></div>
+<div><label for="years">Jendela data (tahun terakhir)</label><input id="years" type="number" min="1" max="30" value="5"></div>
+</div>
+<div class="row"><button id="run">Hitung alokasi</button><span id="src" class="note" style="margin:0"></span></div>
+<div class="note">Saham asli dibaca dari folder data/ di server. Bila n lebih besar dari jumlah saham asli, sisanya dilengkapi data simulasi (seed tetap) agar uji ukuran besar tetap bisa dilakukan.</div>
+</div>
+
+<div class="card" id="resCard" hidden>
+<h2>2. Hasil Alokasi</h2>
+<div class="kpi" id="kpi"></div>
+<div class="sc"><table id="alloc"></table></div>
+</div>
+
+<div class="card">
+<h2>3. Uji Running Time</h2>
+<div class="grid">
+<div><label for="vary">Variabel yang diubah</label><select id="vary"><option value="n">Jumlah saham n (W tetap)</option><option value="W">Modal W (n tetap)</option></select></div>
+<div><label for="sizes">Daftar ukuran input</label><input id="sizes" value="10,50,100,200,300,500,750,1000"></div>
+<div><label for="reps">Pengulangan (median)</label><input id="reps" type="number" min="1" max="9" value="3"></div>
+</div>
+<div class="row"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="naive" style="width:auto"> Sertakan rekursif murni tanpa memo (hanya n ≤ 22)</label>
+<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="log" style="width:auto"> Skala log</label></div>
+<div class="row"><button id="bench">Jalankan benchmark</button><span id="prog" class="note" style="margin:0"></span></div>
+<div class="sc" style="margin-top:10px"><table id="bt"></table></div>
+</div>
+
+<div class="card"><h2>4. Grafik Running Time</h2><div class="chart"><canvas id="ch"></canvas></div><div class="note" id="cn">Jalankan benchmark untuk menampilkan grafik.</div></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
